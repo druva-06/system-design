@@ -80,7 +80,8 @@ When flagging an issue, always state clearly:
 ## 5. Pre-Push Checklist
 
 Whenever asked to commit or push:
-1. Run `python3 scripts/build_index.py` to validate all projects and update `index.json`.
-2. Run `go build ./...` and `go test ./...` inside every modified `lld/<slug>/` folder that contains a `go.mod`.
-3. Check for and report any warnings or errors (e.g., `"published": false` on a finished-looking project, leftover template placeholders, missing diagrams, or uncommitted `index.json` drift).
-4. Fix or confirm any issues with the user before committing and pushing.
+1. For any completed or modified `lld/<slug>/` project, follow the `finalize-lld` skill (`.agents/skills/finalize-lld/SKILL.md`) to sync `README.md` with the actual code, calibrate `difficulty` from the finished code + requirements, and verify `meta.json`.
+2. Run `python3 scripts/build_index.py` to validate all projects and update `index.json`.
+3. Run `go build ./...` and `go test ./...` inside every modified `lld/<slug>/` folder that contains a `go.mod`.
+4. Check for and report any warnings or errors (e.g., `"published": false` on a finished-looking project, leftover template placeholders, missing diagrams, or uncommitted `index.json` drift).
+5. Fix or confirm any issues with the user before committing and pushing.
