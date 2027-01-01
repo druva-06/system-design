@@ -40,7 +40,7 @@ Update `lld/<slug>/README.md` so every section reflects the real implementation 
 
 - **Problem Statement & Requirements:** Preserve the user's exact requirements (and embedded requirements image if present). Flag any unimplemented requirement clearly instead of silently dropping it.
 - **Core Entities & Relationships:** Match the actual structs, interfaces, and relationships in the code.
-- **Class Diagram (Mermaid):** Regenerate/update the Mermaid diagram from the real types and method signatures, and link to `[doc.md](doc.md)` for the full set of interview diagrams.
+- **Class Diagram (Mermaid) & SVG Export:** Regenerate/update the Mermaid diagram from the real types and method signatures, link to `[doc.md](doc.md)` for the full set of interview diagrams, and generate a clean vector SVG at `lld/<slug>/diagrams/class-diagram.svg` (matching `meta.json`'s `diagram` path) directly from the code / `doc.md`.
 - **Design Patterns Used:** Tie each pattern to the exact file(s) and type(s) implementing it.
 - **Code Structure & Walkthrough:** Update the directory tree to list real files (including `doc.md`) and write a concise end-to-end execution walkthrough.
 - **Running Locally & Trade-offs:** Ensure commands match the actual project and note concrete trade-offs or extensions based on the implementation.
@@ -57,7 +57,7 @@ Update `lld/<slug>/meta.json`:
 - Set `difficulty` (`"easy"`, `"medium"`, or `"hard"`).
 - Ensure `tags` reflect the language and patterns actually implemented in code.
 - Ensure `summary` accurately describes the finished implementation (1–2 sentences).
-- Check `diagram`: if the referenced SVG file (e.g., `diagrams/class-diagram.svg`) does not exist yet, flag it clearly before setting `"published": true`.
+- Check `diagram`: ensure the generated SVG file (e.g., `diagrams/class-diagram.svg`) exists and matches `meta.json`'s `diagram` path before setting `"published": true`.
 - Confirm with the user whether to set `"published": true` if it is still `false`.
 
 ## Step 6: Validate & Regenerate `index.json`

@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 760" width="1160" height="760" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="impl" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 Z" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1160" height="760" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="44" y="46" font-size="22" font-weight="700" fill="#0f172a">Payment Gateway — Class Diagram</text>
+  <text x="44" y="68" font-size="12.5" fill="#64748b">Go LLD · Multi-provider client with standardized payment flow and exponential-backoff retries</text>
+
+  <!-- Pattern badges -->
+  <g font-size="11" font-weight="600">
+    <rect x="748" y="30" width="68" height="24" rx="12" fill="#dbeafe"/>
+    <text x="782" y="46" text-anchor="middle" fill="#1d4ed8">Factory</text>
+
+    <rect x="824" y="30" width="76" height="24" rx="12" fill="#dcfce7"/>
+    <text x="862" y="46" text-anchor="middle" fill="#15803d">Strategy</text>
+
+    <rect x="908" y="30" width="62" height="24" rx="12" fill="#fef3c7"/>
+    <text x="939" y="46" text-anchor="middle" fill="#b45309">Proxy</text>
+
+    <rect x="978" y="30" width="138" height="24" rx="12" fill="#ede9fe"/>
+    <text x="1047" y="46" text-anchor="middle" fill="#6d28d9">Template Method</text>
+  </g>
+
+  <line x1="44" y1="84" x2="1116" y2="84" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- ==================== ROW 1 ==================== -->
+
+  <!-- PaymentService -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="106" width="330" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+    <rect x="44" y="106" width="330" height="32" rx="8" fill="#0f172a"/>
+    <rect x="44" y="128" width="330" height="10" fill="#0f172a"/>
+    <text x="209" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">service.PaymentService</text>
+    <text x="58" y="158" font-size="11" fill="#64748b">Client-facing entry point</text>
+    <line x1="44" y1="168" x2="374" y2="168" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="58" y="188" font-size="11.2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">+ ExecutePayment(ctx, gType, req)</text>
+    <text x="72" y="202" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#475569">(PaymentResponse, error)</text>
+  </g>
+
+  <!-- GatewayFactory (function) -->
+  <g filter="url(#shadow)">
+    <rect x="436" y="106" width="340" height="104" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+    <rect x="436" y="106" width="340" height="36" rx="8" fill="#1d4ed8"/>
+    <rect x="436" y="132" width="340" height="10" fill="#1d4ed8"/>
+    <text x="606" y="121" text-anchor="middle" font-size="9.5" fill="#bfdbfe">&lt;&lt;factory function&gt;&gt;</text>
+    <text x="606" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">gateway.NewPaymentGateway</text>
+    <text x="450" y="160" font-size="11" fill="#475569">Selects provider &amp; wires proxy chain</text>
+    <line x1="436" y1="170" x2="776" y2="170" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="450" y="190" font-size="11.2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">+ NewPaymentGateway(gType)</text>
+    <text x="464" y="204" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#475569">(PaymentGateway, error)</text>
+  </g>
+
+  <!-- GatewayType enum -->
+  <g filter="url(#shadow)">
+    <rect x="838" y="106" width="278" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+    <rect x="838" y="106" width="278" height="36" rx="8" fill="#334155"/>
+    <rect x="838" y="132" width="278" height="10" fill="#334155"/>
+    <text x="977" y="121" text-anchor="middle" font-size="9.5" fill="#cbd5e1">&lt;&lt;enum&gt;&gt;</text>
+    <text x="977" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">models.GatewayType</text>
+    <text x="854" y="165" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">Paytm    = "PAYTM"</text>
+    <text x="854" y="187" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">Razorpay = "RAZORPAY"</text>
+  </g>
+
+  <!-- ==================== ROW 2 ==================== -->
+
+  <!-- PaymentGateway interface -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="268" width="330" height="114" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <rect x="44" y="268" width="330" height="38" rx="8" fill="#2563eb"/>
+    <rect x="44" y="296" width="330" height="10" fill="#2563eb"/>
+    <text x="209" y="284" text-anchor="middle" font-size="9.5" fill="#dbeafe">&lt;&lt;interface&gt;&gt;</text>
+    <text x="209" y="299" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">gateway.PaymentGateway</text>
+    <text x="58" y="328" font-size="11" fill="#64748b">Unified gateway contract</text>
+    <line x1="44" y1="338" x2="374" y2="338" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="58" y="359" font-size="11.2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">+ ProcessPayment(ctx, req)</text>
+    <text x="72" y="373" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#475569">(PaymentResponse, error)</text>
+  </g>
+
+  <!-- RetryGateway (Proxy) -->
+  <g filter="url(#shadow)">
+    <rect x="436" y="262" width="340" height="140" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+    <rect x="436" y="262" width="340" height="38" rx="8" fill="#b45309"/>
+    <rect x="436" y="290" width="340" height="10" fill="#b45309"/>
+    <text x="606" y="278" text-anchor="middle" font-size="9.5" fill="#fef3c7">&lt;&lt;proxy&gt;&gt;</text>
+    <text x="606" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">gateway.RetryGateway</text>
+    <text x="450" y="319" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#334155">- next       PaymentGateway</text>
+    <text x="450" y="335" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#334155">- maxRetries int (2)</text>
+    <text x="450" y="351" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#334155">- baseDelay  time.Duration (300ms)</text>
+    <line x1="436" y1="361" x2="776" y2="361" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="450" y="380" font-size="11.2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">+ ProcessPayment(ctx, req)</text>
+    <text x="464" y="394" font-size="10.2" fill="#64748b">Exponential backoff · fail-fast on non-retryable</text>
+  </g>
+
+  <!-- StandardGateway (Template Method) -->
+  <g filter="url(#shadow)">
+    <rect x="838" y="262" width="278" height="140" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <rect x="838" y="262" width="278" height="38" rx="8" fill="#6d28d9"/>
+    <rect x="838" y="290" width="278" height="10" fill="#6d28d9"/>
+    <text x="977" y="278" text-anchor="middle" font-size="9.5" fill="#ede9fe">&lt;&lt;template method&gt;&gt;</text>
+    <text x="977" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">gateway.StandardGateway</text>
+    <text x="852" y="321" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#334155">- provider PaymentProvider</text>
+    <line x1="838" y1="334" x2="1116" y2="334" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="852" y="355" font-size="11.2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">+ ProcessPayment(ctx, req)</text>
+    <text x="852" y="373" font-size="11.2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">- validate(req) error</text>
+    <text x="852" y="392" font-size="10.2" fill="#64748b">validate → Initate → Confirm</text>
+  </g>
+
+  <!-- ==================== ROW 3 ==================== -->
+
+  <!-- Models on left -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="452" width="330" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+    <rect x="44" y="452" width="330" height="28" rx="8" fill="#475569"/>
+    <rect x="44" y="470" width="330" height="10" fill="#475569"/>
+    <text x="209" y="470" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">models.PaymentRequest</text>
+    <text x="58" y="498" font-size="10.8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#334155">+ TransactionId, Sender, Receiver string</text>
+    <text x="58" y="516" font-size="10.8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#334155">+ Amt float64</text>
+    <text x="58" y="534" font-size="10.8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#334155">+ Currency string</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="44" y="562" width="330" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+    <rect x="44" y="562" width="330" height="26" rx="8" fill="#475569"/>
+    <rect x="44" y="578" width="330" height="10" fill="#475569"/>
+    <text x="209" y="580" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">models.PaymentResponse</text>
+    <text x="58" y="606" font-size="10.8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#334155">+ TransactionId, ProviderRefId string</text>
+    <text x="58" y="623" font-size="10.8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#334155">+ Status string  // "SUCESS" | "FAILED"</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="44" y="648" width="330" height="80" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.3"/>
+    <rect x="44" y="648" width="330" height="26" rx="8" fill="#b91c1c"/>
+    <rect x="44" y="664" width="330" height="10" fill="#b91c1c"/>
+    <text x="209" y="666" text-anchor="middle" font-size="12" font-weight="700" fill="#fef2f2">models.PaymentError</text>
+    <text x="58" y="692" font-size="10.8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#334155">+ Code, Message string · Retryable bool</text>
+    <text x="58" y="712" font-size="10.8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">+ Error() string · IsRetryable(err) bool</text>
+  </g>
+
+  <!-- PaymentProvider interface (Strategy) -->
+  <g filter="url(#shadow)">
+    <rect x="436" y="476" width="340" height="122" rx="8" fill="#ffffff" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <rect x="436" y="476" width="340" height="38" rx="8" fill="#15803d"/>
+    <rect x="436" y="504" width="340" height="10" fill="#15803d"/>
+    <text x="606" y="492" text-anchor="middle" font-size="9.5" fill="#dcfce7">&lt;&lt;interface · strategy&gt;&gt;</text>
+    <text x="606" y="507" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">provider.PaymentProvider</text>
+    <text x="450" y="534" font-size="11" fill="#64748b">Plug in new providers by implementing:</text>
+    <line x1="436" y1="544" x2="776" y2="544" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="450" y="565" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">+ Initate(ctx, req) (string, error)</text>
+    <text x="450" y="584" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">+ Confirm(ctx, refId) (PaymentResponse, error)</text>
+  </g>
+
+  <!-- PaytmProvider -->
+  <g filter="url(#shadow)">
+    <rect x="838" y="456" width="278" height="92" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.4"/>
+    <rect x="838" y="456" width="278" height="30" rx="8" fill="#166534"/>
+    <rect x="838" y="476" width="278" height="10" fill="#166534"/>
+    <text x="977" y="476" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">provider.PaytmProvider</text>
+    <text x="852" y="508" font-size="10.8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">+ Initate(ctx, req) (string, error)</text>
+    <text x="852" y="527" font-size="10.8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">+ Confirm(ctx, refId) (PaymentResponse, error)</text>
+  </g>
+
+  <!-- RazorpayProvider -->
+  <g filter="url(#shadow)">
+    <rect x="838" y="572" width="278" height="92" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.4"/>
+    <rect x="838" y="572" width="278" height="30" rx="8" fill="#166534"/>
+    <rect x="838" y="592" width="278" height="10" fill="#166534"/>
+    <text x="977" y="592" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">provider.RazorpayProvider</text>
+    <text x="852" y="624" font-size="10.8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">+ Initate(ctx, req) (string, error)</text>
+    <text x="852" y="643" font-size="10.8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">+ Confirm(ctx, refId) (PaymentResponse, error)</text>
+  </g>
+
+  <!-- ==================== RELATIONSHIPS ==================== -->
+
+  <!-- PaymentService -> NewPaymentGateway -->
+  <line x1="374" y1="158" x2="434" y2="158" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="404" y="150" text-anchor="middle" font-size="10" fill="#475569">calls</text>
+
+  <!-- PaymentService -> PaymentGateway -->
+  <line x1="209" y1="210" x2="209" y2="266" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="217" y="242" font-size="10" fill="#475569">uses</text>
+
+  <!-- NewPaymentGateway ..> GatewayType -->
+  <line x1="776" y1="158" x2="836" y2="158" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <text x="806" y="150" text-anchor="middle" font-size="9.5" fill="#475569">switches</text>
+
+  <!-- NewPaymentGateway -> RetryGateway -->
+  <line x1="606" y1="210" x2="606" y2="260" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="614" y="240" font-size="10" fill="#475569">creates &amp; wraps</text>
+
+  <!-- RetryGateway ..|> PaymentGateway (implements) -->
+  <line x1="436" y1="322" x2="376" y2="322" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#impl)"/>
+  <text x="406" y="314" text-anchor="middle" font-size="9.5" fill="#2563eb">impl</text>
+
+  <!-- RetryGateway -> StandardGateway (wraps next) -->
+  <line x1="776" y1="332" x2="836" y2="332" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="806" y="324" text-anchor="middle" font-size="9.5" fill="#475569">wraps</text>
+
+  <!-- StandardGateway ..|> PaymentGateway (routed below RetryGateway cleanly) -->
+  <path d="M 900 402 L 900 426 L 209 426 L 209 384" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#impl)"/>
+  <text x="550" y="420" text-anchor="middle" font-size="9.5" fill="#2563eb">StandardGateway implements PaymentGateway</text>
+
+  <!-- StandardGateway -> PaymentProvider -->
+  <path d="M 977 402 L 977 440 L 606 440 L 606 474" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="792" y="436" text-anchor="middle" font-size="9.5" fill="#475569">delegates to</text>
+
+  <!-- PaytmProvider ..|> PaymentProvider -->
+  <path d="M 838 502 L 806 502 L 806 530 L 778 530" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#impl)"/>
+
+  <!-- RazorpayProvider ..|> PaymentProvider -->
+  <path d="M 838 618 L 806 618 L 806 556 L 778 556" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#impl)"/>
+
+  <!-- PaymentGateway ..> Models -->
+  <line x1="209" y1="382" x2="209" y2="450" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
+  <text x="217" y="418" font-size="9.5" fill="#64748b">DTOs &amp; err</text>
+
+  <!-- Footer legend -->
+  <g transform="translate(436, 682)" font-size="10.5" fill="#475569">
+    <rect x="0" y="0" width="680" height="46" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+    <line x1="18" y1="23" x2="54" y2="23" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="64" y="27">Uses / delegates / creates</text>
+
+    <line x1="234" y1="23" x2="270" y2="23" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#impl)"/>
+    <text x="280" y="27">Implements interface</text>
+
+    <line x1="422" y1="23" x2="458" y2="23" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
+    <text x="468" y="27">Depends on DTO / enum / error</text>
+  </g>
+</svg>

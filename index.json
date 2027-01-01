@@ -1,5 +1,26 @@
 {
-  "generatedAt": "2027-01-01T14:08:33Z",
-  "count": 0,
-  "items": []
+  "generatedAt": "2027-01-01T15:43:08Z",
+  "count": 1,
+  "items": [
+    {
+      "slug": "payment-gateway",
+      "title": "Payment Gateway",
+      "category": "lld",
+      "summary": "A unified Go payment gateway client supporting multiple providers (Paytm, Razorpay) with a standard validate-initiate-confirm flow and exponential-backoff retries.",
+      "tags": [
+        "Go",
+        "Factory Pattern",
+        "Strategy Pattern",
+        "Proxy Pattern",
+        "Template Method Pattern"
+      ],
+      "difficulty": "medium",
+      "date": "2027-01-01",
+      "featured": false,
+      "diagram": "lld/payment-gateway/diagrams/class-diagram.svg",
+      "published": true,
+      "path": "lld/payment-gateway",
+      "readmePath": "lld/payment-gateway/README.md"
+    }
+  ]
 }
