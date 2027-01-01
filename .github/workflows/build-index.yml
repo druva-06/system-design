@@ -1,0 +1,43 @@
+name: Build Index
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "lld/**"
+      - "hld/**"
+      - "lld-patterns/**"
+      - "hld-patterns/**"
+      - "scripts/build_index.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate and build index.json
+        run: python3 scripts/build_index.py
+
+      - name: Commit and push updated index.json
+        run: |
+          if git diff --quiet index.json; then
+            echo "index.json is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "chore: update index.json [skip ci]"
+          git push

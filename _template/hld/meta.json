@@ -1,0 +1,12 @@
+{
+  "slug": "replace-with-kebab-case-folder-name",
+  "title": "Project Title",
+  "category": "hld",
+  "summary": "1-2 sentence summary shown on the portfolio Level 1 card.",
+  "tags": ["Distributed Systems"],
+  "difficulty": "medium",
+  "date": "YYYY-MM-DD",
+  "featured": false,
+  "diagram": "hld/replace-with-kebab-case-folder-name/diagrams/architecture.svg",
+  "published": false
+}

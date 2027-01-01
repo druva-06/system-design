@@ -1,0 +1,12 @@
+{
+  "slug": "replace-with-kebab-case-folder-name",
+  "title": "Project Title",
+  "category": "lld",
+  "summary": "1-2 sentence summary shown on the portfolio Level 1 card.",
+  "tags": ["Go"],
+  "difficulty": "medium",
+  "date": "YYYY-MM-DD",
+  "featured": false,
+  "diagram": "lld/replace-with-kebab-case-folder-name/diagrams/class-diagram.svg",
+  "published": false
+}
